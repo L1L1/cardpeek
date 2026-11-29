@@ -21,6 +21,7 @@
 
 #include <string.h>
 #include "ui.h"
+#include "i18n.h"
 #include "gui_cardview.h"
 #include "gui_readerview.h"
 #include "gui_logview.h"
@@ -55,7 +56,7 @@ static int gui_question_l(const char *message, unsigned item_count, const char *
     GtkWidget *img;
     int result;
 
-    dialog = gtk_dialog_new_with_buttons ("Question",
+    dialog = gtk_dialog_new_with_buttons (_("Question"),
                                           GTK_WINDOW(MAIN_WINDOW),
                                           GTK_DIALOG_DESTROY_WITH_PARENT | GTK_DIALOG_MODAL,
                                           NULL,
@@ -112,12 +113,12 @@ static int gui_readline(const char *message, unsigned input_max, char *input)
         return 0;
     }
 
-    dialog = gtk_dialog_new_with_buttons("Question",
+    dialog = gtk_dialog_new_with_buttons(_("Question"),
                                          GTK_WINDOW(MAIN_WINDOW),
                                          GTK_DIALOG_DESTROY_WITH_PARENT | GTK_DIALOG_MODAL,
-                                         "_OK",
+                                         _("_OK"),
                                          GTK_RESPONSE_ACCEPT,
-                                         "_Cancel",
+                                         _("_Cancel"),
                                          GTK_RESPONSE_REJECT,
                                          NULL);
 
@@ -180,8 +181,8 @@ static char **gui_select_file(const char *title,
         filew = gtk_file_chooser_dialog_new (title,
                                              GTK_WINDOW(MAIN_WINDOW),
                                              GTK_FILE_CHOOSER_ACTION_OPEN,
-                                             "_Cancel", GTK_RESPONSE_CANCEL,
-                                             "_Open", GTK_RESPONSE_ACCEPT,
+                                             _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                             _("_Open"), GTK_RESPONSE_ACCEPT,
                                              NULL);
     }
     else /* save a file - filename contains the default name */
@@ -189,8 +190,8 @@ static char **gui_select_file(const char *title,
         filew = gtk_file_chooser_dialog_new (title,
                                              GTK_WINDOW(MAIN_WINDOW),
                                              GTK_FILE_CHOOSER_ACTION_SAVE,
-                                             "_Cancel", GTK_RESPONSE_CANCEL,
-                                             "_Save", GTK_RESPONSE_ACCEPT,
+                                             _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                             _("_Save"), GTK_RESPONSE_ACCEPT,
                                              NULL);
         gtk_file_chooser_set_do_overwrite_confirmation (GTK_FILE_CHOOSER (filew), TRUE);
     }
@@ -253,10 +254,10 @@ static char *gui_select_reader(unsigned list_size, const char **list)
     char *retval;
 
 
-    dialog = gtk_dialog_new_with_buttons("Select card reader",
+    dialog = gtk_dialog_new_with_buttons(_("Select card reader"),
                                          GTK_WINDOW(MAIN_WINDOW),
                                          GTK_DIALOG_MODAL,
-                                         "_OK",
+                                         _("_OK"),
                                          GTK_RESPONSE_ACCEPT,
                                          NULL);
 
@@ -265,7 +266,7 @@ static char *gui_select_reader(unsigned list_size, const char **list)
 
     vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL,0);
 
-    label = gtk_label_new("Select a card reader to use");
+    label = gtk_label_new(_("Select a card reader to use"));
 
     gtk_box_pack_start(GTK_BOX(vbox), label, FALSE, FALSE, 10);
 
@@ -602,9 +603,10 @@ static int gui_create(void)
                                  GTK_DIALOG_DESTROY_WITH_PARENT,
                                  GTK_MESSAGE_ERROR,
                                  GTK_BUTTONS_CLOSE,
-                                 "<b>It seems that the default GTK+ 3 icons are not correctly installed on your system.</b>\n\n"
-                                 "This will cause problems in the Cardpeek user interface.\n\n"
-                                 "Suggestion: Check that the <tt>gnome-icon-theme</tt> is installed on your system and that the icon cache is up-to-date.");
+                                 "%s",
+                                 _("<b>It seems that the default GTK+ 3 icons are not correctly installed on your system.</b>\n\n"
+                                   "This will cause problems in the Cardpeek user interface.\n\n"
+                                   "Suggestion: Check that the <tt>gnome-icon-theme</tt> is installed on your system and that the icon cache is up-to-date."));
         
         gtk_dialog_run (GTK_DIALOG (dialog));
         gtk_widget_destroy (dialog);
@@ -654,16 +656,16 @@ static int gui_create(void)
     g_signal_connect(tabs, "create-window", G_CALLBACK(notebook_create_extra), NULL);
     gtk_notebook_set_group_name (GTK_NOTEBOOK (tabs), "cardpeek-tabs");
 
-    label = gtk_label_new ("card view");
+    label = gtk_label_new (_("card view"));
     gtk_notebook_append_page (GTK_NOTEBOOK (tabs), cardview, label);
     /* gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (tabs), cardview, TRUE); */
 
-    label = gtk_label_new ("reader");
+    label = gtk_label_new (_("reader"));
     gtk_notebook_append_page (GTK_NOTEBOOK (tabs), readerview, label);
     /* gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (tabs), readerview, TRUE); */
     gtk_notebook_set_tab_detachable (GTK_NOTEBOOK (tabs), readerview, TRUE);
 
-    label = gtk_label_new ("logs");
+    label = gtk_label_new (_("logs"));
     gtk_notebook_append_page (GTK_NOTEBOOK (tabs), logview, label);
     /* gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (tabs), logview, TRUE); */
     gtk_notebook_set_tab_detachable (GTK_NOTEBOOK (tabs), logview, TRUE);

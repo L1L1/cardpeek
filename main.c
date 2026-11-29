@@ -47,6 +47,8 @@
 #include <openssl/err.h>
 #include <openssl/ssl.h>
 #include "main.h"
+#include <locale.h>
+#include "i18n.h"
 
 static int update_cardpeek(void)
 {
@@ -68,9 +70,9 @@ static void check_cardpeek_dir_exists(void)
     else
     {
         astr = a_strnew(NULL);
-        a_sprintf(astr,"Could not find the directory '%s'.\nCardpeek is not correctly installed on your system.", cardpeek_dir);
+        a_sprintf(astr,_("Could not find the directory '%s'.\nCardpeek is not correctly installed on your system."), cardpeek_dir);
         log_printf(LOG_ERROR,"Cardpeek is not correctly installed: could not find '%s'.", cardpeek_dir);
-        ui_question(a_strval(astr),"OK",NULL);
+        ui_question(a_strval(astr),_("OK"),NULL);
 	a_strfree(astr);
     }
 }
@@ -110,13 +112,13 @@ static int install_dot_file(void)
         astr = a_strnew(NULL);
 
         if (dot_version==0 && f==NULL)
-            a_sprintf(astr,"This seems to be the first time you run Cardpeek, because '%s' does not exist\n"
-                      "Do you want to install the necessary files in '%s'?",version_file,cardpeek_dir);
+            a_sprintf(astr,_("This seems to be the first time you run Cardpeek, because '%s' does not exist\n"
+                      "Do you want to install the necessary files in '%s'?"),version_file,cardpeek_dir);
         else
-            a_sprintf(astr,"Some scripts in '%s' seem to be outdated or missing\n"
-                      "Do you want to upgrade these scripts?",cardpeek_dir);
+            a_sprintf(astr,_("Some scripts in '%s' seem to be outdated or missing\n"
+                      "Do you want to upgrade these scripts?"),cardpeek_dir);
 
-        if ((response = ui_question(a_strval(astr),"Yes","No","No, don't ask me again",NULL))!=0)
+        if ((response = ui_question(a_strval(astr),_("Yes"),_("No"),_("No, don't ask me again"),NULL))!=0)
         {
             log_printf(LOG_DEBUG,"The files in '%s' will not be upgraded.",cardpeek_dir);
             a_strfree(astr);
@@ -136,10 +138,10 @@ static int install_dot_file(void)
     else
     {
         astr = a_strnew(NULL);
-        a_sprintf(astr,"It seems this is the first time you run Cardpeek, because \n'%s' does not exit (%s).\n"
-                  "Do you want to create '%s'?",cardpeek_dir,strerror(errno),cardpeek_dir);
+        a_sprintf(astr,_("It seems this is the first time you run Cardpeek, because \n'%s' does not exist (%s).\n"
+                  "Do you want to create '%s'?"),cardpeek_dir,strerror(errno),cardpeek_dir);
 
-        if (ui_question(a_strval(astr),"Yes","No",NULL)!=0)
+        if (ui_question(a_strval(astr),_("Yes"),_("No"),NULL)!=0)
         {
             log_printf(LOG_DEBUG,"'%s' will not be created",cardpeek_dir);
             a_strfree(astr);
@@ -156,9 +158,9 @@ static int install_dot_file(void)
 #endif
         {
             astr = a_strnew(NULL);
-            a_sprintf(astr,"'%s' could not be created: %s",cardpeek_dir,strerror(errno));
+            a_sprintf(astr,_("'%s' could not be created: %s"),cardpeek_dir,strerror(errno));
             log_printf(LOG_ERROR,a_strval(astr));
-            ui_question(a_strval(astr),"OK",NULL);
+            ui_question(a_strval(astr),_("OK"),NULL);
             a_strfree(astr);
             return 0;
         }
@@ -201,14 +203,14 @@ static int install_dot_file(void)
     if ((f = g_fopen("dot_cardpeek.tar.gz","wb"))==NULL)
     {
         log_printf(LOG_ERROR,"Could not create dot_cardpeek.tar.gz in %s (%s)", cardpeek_dir, strerror(errno));
-        ui_question("Could not create dot_cardpeek.tar.gz, aborting.","Ok",NULL);
+        ui_question(_("Could not create dot_cardpeek.tar.gz, aborting."),_("OK"),NULL);
         return 0;
     }
 
     if (fwrite(dot_cardpeek_tar_gz_start,dot_cardpeek_tar_gz_size,1,f)!=1)
     {
         log_printf(LOG_ERROR,"Could not write to dot_cardpeek.tar.gz in %s (%s)", cardpeek_dir, strerror(errno));
-        ui_question("Could not write to dot_cardpeek.tar.gz, aborting.","Ok",NULL);
+        ui_question(_("Could not write to dot_cardpeek.tar.gz, aborting."),_("OK"),NULL);
         fclose(f);
         return 0;
     }
@@ -223,13 +225,13 @@ static int install_dot_file(void)
     log_printf(LOG_INFO,"'tar xzvf dot_cardpeek.tar.gz' returned %i",status);
     if (status!=0)
     {
-        ui_question("Extraction of dot_cardpeek.tar.gz failed, aborting.","Ok",NULL);
+        ui_question(_("Extraction of dot_cardpeek.tar.gz failed, aborting."),_("OK"),NULL);
         return 0;
     }
     status = system("rm dot_cardpeek.tar.gz");
     log_printf(LOG_INFO,"'rm dot_cardpeek.tar.gz' returned %i",status);
 
-    ui_question("Note: The files have been created.\nIt is recommended that you quit and restart cardpeek, for changes to take effect.","Ok",NULL);
+    ui_question(_("Note: The files have been created.\nIt is recommended that you quit and restart cardpeek, for changes to take effect."),_("OK"),NULL);
     return 1;
 }
 
@@ -392,6 +394,16 @@ int cardpeek_main(int argc, char **argv)
 #if !GLIB_CHECK_VERSION(2,36,0)
     g_type_init();
 #endif
+
+/* Internationalization: use the user's locale and the cardpeek message catalog */
+#ifdef LC_MESSAGES
+    setlocale(LC_MESSAGES,"");
+#else
+    setlocale(LC_ALL,"");
+#endif
+    bindtextdomain(GETTEXT_PACKAGE,LOCALEDIR);
+    bind_textdomain_codeset(GETTEXT_PACKAGE,"UTF-8");
+    textdomain(GETTEXT_PACKAGE);
 
 #ifndef _WIN32
     SSL_load_error_strings();

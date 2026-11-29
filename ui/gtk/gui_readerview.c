@@ -21,6 +21,7 @@
 
 #include <stdlib.h>
 #include "ui.h"
+#include "i18n.h"
 #include "gui_readerview.h"
 #include "gui_toolbar.h"
 #include "smartcard.h"
@@ -51,7 +52,7 @@ static void menu_readerview_save_as_cb(GtkWidget *w, gpointer user_data)
   UNUSED(w);
   UNUSED(user_data);
 
-  select_info = ui_select_file("Save recorded data",path_config_get_string(PATH_CONFIG_FOLDER_REPLAY),"card.clf");
+  select_info = ui_select_file(_("Save recorded data"),path_config_get_string(PATH_CONFIG_FOLDER_REPLAY),"card.clf");
   if (select_info[1])
   {  
     filename = luax_escape_string(select_info[1]);
@@ -70,17 +71,17 @@ static void menu_readerview_save_as_cb(GtkWidget *w, gpointer user_data)
 /*********************************************************/
 
 toolbar_item_t TB_READER_VIEW[] = {
-	{ "reader-view-connect", 	"gtk-connect", "Connect", G_CALLBACK(gui_toolbar_run_command_cb), "card.connect()", 
-	  "Connect a card to the reader." },
-	{ "reader-view-reset", 		"edit-redo", "Reset", G_CALLBACK(gui_toolbar_run_command_cb), "card.warm_reset()", 
-	  "Reset the card in the reader." },
-	{ "reader-view-disconnect", 	"gtk-disconnect", "Disconnect", G_CALLBACK(gui_toolbar_run_command_cb), "card.disconnect()", 
-	  "Diconnect the card in the reader." },
+	{ "reader-view-connect", 	"gtk-connect", N_("Connect"), G_CALLBACK(gui_toolbar_run_command_cb), "card.connect()", 
+	  N_("Connect a card to the reader.") },
+	{ "reader-view-reset", 		"edit-redo", N_("Reset"), G_CALLBACK(gui_toolbar_run_command_cb), "card.warm_reset()", 
+	  N_("Reset the card in the reader.") },
+	{ "reader-view-disconnect", 	"gtk-disconnect", N_("Disconnect"), G_CALLBACK(gui_toolbar_run_command_cb), "card.disconnect()", 
+	  N_("Disconnect the card in the reader.") },
 	{ NULL,				TOOLBAR_ITEM_SEPARATOR, NULL, NULL, NULL, NULL },
-	{ "reader-view-clear", 		"edit-clear", "Clear", G_CALLBACK(gui_toolbar_run_command_cb), "card.log_clear()", 
-	  "Clear the reader view." },
-	{ "reader-view-save-as", 	"document-save-as", "Save replay", G_CALLBACK(menu_readerview_save_as_cb), NULL, 
-	  "Save card/reader data exchange for later replay\nYou can then select a replay during application startup." },	
+	{ "reader-view-clear", 		"edit-clear", N_("Clear"), G_CALLBACK(gui_toolbar_run_command_cb), "card.log_clear()", 
+	  N_("Clear the reader view.") },
+	{ "reader-view-save-as", 	"document-save-as", N_("Save replay"), G_CALLBACK(menu_readerview_save_as_cb), NULL, 
+	  N_("Save card/reader data exchange for later replay\nYou can then select a replay during application startup.") },	
 	{ NULL, 			NULL, NULL, NULL, NULL, NULL }
 };
 

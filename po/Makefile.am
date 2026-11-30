@@ -9,9 +9,9 @@
 #   make -C po update-po
 
 PACKAGE_NAME = cardpeek
-LANGS = fr
-POFILES = fr.po
-MOFILES = fr.mo
+LANGS = ca de es fr it pt
+POFILES = ca.po de.po es.po fr.po it.po pt.po
+MOFILES = ca.mo de.mo es.mo fr.mo it.mo pt.mo
 
 EXTRA_DIST = POTFILES.in cardpeek.pot $(POFILES)
 

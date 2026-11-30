@@ -656,16 +656,16 @@ static int gui_create(void)
     g_signal_connect(tabs, "create-window", G_CALLBACK(notebook_create_extra), NULL);
     gtk_notebook_set_group_name (GTK_NOTEBOOK (tabs), "cardpeek-tabs");
 
-    label = gtk_label_new (_("card view"));
+    label = gtk_label_new (_("Card view"));
     gtk_notebook_append_page (GTK_NOTEBOOK (tabs), cardview, label);
     /* gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (tabs), cardview, TRUE); */
 
-    label = gtk_label_new (_("reader"));
+    label = gtk_label_new (_("Reader"));
     gtk_notebook_append_page (GTK_NOTEBOOK (tabs), readerview, label);
     /* gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (tabs), readerview, TRUE); */
     gtk_notebook_set_tab_detachable (GTK_NOTEBOOK (tabs), readerview, TRUE);
 
-    label = gtk_label_new (_("logs"));
+    label = gtk_label_new (_("Logs"));
     gtk_notebook_append_page (GTK_NOTEBOOK (tabs), logview, label);
     /* gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (tabs), logview, TRUE); */
     gtk_notebook_set_tab_detachable (GTK_NOTEBOOK (tabs), logview, TRUE);

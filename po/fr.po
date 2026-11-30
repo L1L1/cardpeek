@@ -340,17 +340,17 @@ msgstr ""
 "sur votre système et que le cache d'icônes est à jour."
 
 #: ui/gtk/gui_core.c:659
-msgid "card view"
-msgstr "vue carte"
+msgid "Card view"
+msgstr "Vue carte"
 
 #. gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (tabs), cardview, TRUE);
 #: ui/gtk/gui_core.c:663
-msgid "reader"
-msgstr "lecteur"
+msgid "Reader"
+msgstr "Lecteur"
 
 #: ui/gtk/gui_core.c:668
-msgid "logs"
-msgstr "journal"
+msgid "Logs"
+msgstr "Journal"
 
 #: ui/gtk/gui_readerview.c:55
 msgid "Save recorded data"

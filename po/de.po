@@ -1,0 +1,398 @@
+# German translation for cardpeek.
+# Copyright (C) 2026 the cardpeek contributors
+# This file is distributed under the same license as the cardpeek package.
+# Cardpeek contributors, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cardpeek 0.8.5\n"
+"Report-Msgid-Bugs-To: L1L1@gmx.com\n"
+"POT-Creation-Date: 2026-11-30 09:27+0000\n"
+"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"Last-Translator: Cardpeek German translators\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: cardpeek_update.c:543
+msgid ""
+"Cardpeek is configured to check for script updates periodically.\n"
+"Do you wish to perform this check now?"
+msgstr ""
+"Cardpeek ist so eingestellt, dass es regelmäßig nach Skript-Aktualisierungen sucht.\n"
+"Möchten Sie diese Prüfung jetzt durchführen?"
+
+#: cardpeek_update.c:545 main.c:121 main.c:144
+msgid "Yes"
+msgstr "Ja"
+
+#: cardpeek_update.c:545
+msgid "No, ask me again later"
+msgstr "Nein, später erneut fragen"
+
+#: cardpeek_update.c:545
+msgid "No, always use the local copy"
+msgstr "Nein, immer die lokale Kopie verwenden"
+
+#: main.c:73
+#, c-format
+msgid ""
+"Could not find the directory '%s'.\n"
+"Cardpeek is not correctly installed on your system."
+msgstr ""
+"Das Verzeichnis „%s“ wurde nicht gefunden.\n"
+"Cardpeek ist auf Ihrem System nicht korrekt installiert."
+
+#: main.c:75 main.c:163 main.c:206 main.c:213 main.c:228 main.c:234
+msgid "OK"
+msgstr "OK"
+
+#: main.c:115
+#, c-format
+msgid ""
+"This seems to be the first time you run Cardpeek, because '%s' does not "
+"exist\n"
+"Do you want to install the necessary files in '%s'?"
+msgstr ""
+"Dies scheint der erste Start von Cardpeek zu sein, da „%s“ nicht existiert.\n"
+"Möchten Sie die erforderlichen Dateien in „%s“ installieren?"
+
+#: main.c:118
+#, c-format
+msgid ""
+"Some scripts in '%s' seem to be outdated or missing\n"
+"Do you want to upgrade these scripts?"
+msgstr ""
+"Einige Skripte in „%s“ scheinen veraltet zu sein oder zu fehlen.\n"
+"Möchten Sie diese Skripte aktualisieren?"
+
+#: main.c:121 main.c:144
+msgid "No"
+msgstr "Nein"
+
+#: main.c:121
+msgid "No, don't ask me again"
+msgstr "Nein, nicht mehr fragen"
+
+#: main.c:141
+#, c-format
+msgid ""
+"It seems this is the first time you run Cardpeek, because \n"
+"'%s' does not exist (%s).\n"
+"Do you want to create '%s'?"
+msgstr ""
+"Dies scheint der erste Start von Cardpeek zu sein, da \n"
+"„%s“ nicht existiert (%s).\n"
+"Möchten Sie „%s“ erstellen?"
+
+#: main.c:161
+#, c-format
+msgid "'%s' could not be created: %s"
+msgstr "„%s“ konnte nicht erstellt werden: %s"
+
+#: main.c:206
+msgid "Could not create dot_cardpeek.tar.gz, aborting."
+msgstr "dot_cardpeek.tar.gz konnte nicht erstellt werden, Abbruch."
+
+#: main.c:213
+msgid "Could not write to dot_cardpeek.tar.gz, aborting."
+msgstr ""
+"In dot_cardpeek.tar.gz konnte nicht geschrieben werden, Abbruch."
+
+#: main.c:228
+msgid "Extraction of dot_cardpeek.tar.gz failed, aborting."
+msgstr ""
+"Das Entpacken von dot_cardpeek.tar.gz ist fehlgeschlagen, Abbruch."
+
+#: main.c:234
+msgid ""
+"Note: The files have been created.\n"
+"It is recommended that you quit and restart cardpeek, for changes to take "
+"effect."
+msgstr ""
+"Hinweis: Die Dateien wurden erstellt.\n"
+"Es wird empfohlen, cardpeek zu beenden und neu zu starten, damit die Änderungen wirksam werden."
+
+#: ui/gtk/gui_about.c:65
+msgid "Cardpeek is a tool to read the contents of smart cards."
+msgstr ""
+"Cardpeek ist ein Werkzeug zum Auslesen des Inhalts von Chipkarten."
+
+#: ui/gtk/gui_cardview.c:103
+msgid "Load xml card description"
+msgstr "XML-Kartenbeschreibung laden"
+
+#: ui/gtk/gui_cardview.c:127
+msgid "Save xml card description"
+msgstr "XML-Kartenbeschreibung speichern"
+
+#. Menu Item
+#: ui/gtk/gui_cardview.c:234
+msgid "Copy"
+msgstr "Kopieren"
+
+#. Menu Item
+#: ui/gtk/gui_cardview.c:244
+msgid "Expand all"
+msgstr "Alle aufklappen"
+
+#: ui/gtk/gui_cardview.c:252
+msgid "Show interpreted value"
+msgstr "Interpretierten Wert anzeigen"
+
+#: ui/gtk/gui_cardview.c:258
+msgid "Show raw value"
+msgstr "Rohwert anzeigen"
+
+#: ui/gtk/gui_cardview.c:371
+msgid "Load card script"
+msgstr "Kartenskript laden"
+
+#. @name
+#: ui/gtk/gui_cardview.c:423
+msgid "Belgian eID"
+msgstr "Belgische eID"
+
+#: ui/gtk/gui_cardview.c:424
+msgid "OpenPGP (work)"
+msgstr "OpenPGP (in Arbeit)"
+
+#: ui/gtk/gui_cardview.c:425
+msgid "Tachograph"
+msgstr "Fahrtenschreiber"
+
+#: ui/gtk/gui_cardview.c:426
+msgid "Thai eID"
+msgstr "Thailändische eID"
+
+#: ui/gtk/gui_cardview.c:427
+msgid "mifare reader"
+msgstr "Mifare-Leser"
+
+#. @description
+#: ui/gtk/gui_cardview.c:429
+msgid "Get card ATR (Answer To Reset)"
+msgstr "ATR der Karte abrufen (Answer To Reset)"
+
+#: ui/gtk/gui_cardview.c:430
+msgid "Belgian electronic ID card."
+msgstr "Belgischer elektronischer Personalausweis."
+
+#: ui/gtk/gui_cardview.c:431
+msgid "Calypso tranport cards: Navigo, MOBIB, Korrigo, RavKav, ..."
+msgstr "Calypso-Fahrkarten: Navigo, MOBIB, Korrigo, RavKav, ..."
+
+#: ui/gtk/gui_cardview.c:432
+msgid "Bank cards 'PIN and chip'"
+msgstr "Bankkarten „PIN und Chip“"
+
+#: ui/gtk/gui_cardview.c:433
+msgid "Analyzes GSM SIM cards only (not 3G/USIM data)"
+msgstr "Analysiert nur GSM-SIM-Karten (keine 3G/USIM-Daten)"
+
+#: ui/gtk/gui_cardview.c:434
+msgid "Basic Mifare reader"
+msgstr "Einfacher Mifare-Leser"
+
+#: ui/gtk/gui_cardview.c:435
+msgid "French stored value card"
+msgstr "Französische Prepaid-Guthabenkarte"
+
+#: ui/gtk/gui_cardview.c:436
+msgid "OpenPGP cryptographic card"
+msgstr "Kryptografische OpenPGP-Karte"
+
+#: ui/gtk/gui_cardview.c:437
+msgid "Driver tachograph cards"
+msgstr "Fahrerkarten für Fahrtenschreiber"
+
+#: ui/gtk/gui_cardview.c:438
+msgid "Thai national ID card."
+msgstr "Thailändischer Personalausweis."
+
+#: ui/gtk/gui_cardview.c:439
+msgid "The French health card (Version 2)"
+msgstr "Die französische Gesundheitskarte (Version 2)"
+
+#: ui/gtk/gui_cardview.c:555
+msgid "Load a script"
+msgstr "Skript laden"
+
+#: ui/gtk/gui_cardview.c:571
+msgid "Analyzer"
+msgstr "Analysator"
+
+#: ui/gtk/gui_cardview.c:572
+msgid "Analyze card contents."
+msgstr "Karteninhalt analysieren."
+
+#: ui/gtk/gui_cardview.c:576 ui/gtk/gui_readerview.c:81
+msgid "Clear"
+msgstr "Leeren"
+
+#: ui/gtk/gui_cardview.c:577
+msgid "Clear the card view content."
+msgstr "Inhalt der Kartenansicht leeren."
+
+#: ui/gtk/gui_cardview.c:580
+msgid "Open"
+msgstr "Öffnen"
+
+#: ui/gtk/gui_cardview.c:581
+msgid "Load previously saved card view content (XML format)."
+msgstr ""
+"Zuvor gespeicherten Inhalt der Kartenansicht laden (XML-Format)."
+
+#: ui/gtk/gui_cardview.c:584
+msgid "Save"
+msgstr "Speichern"
+
+#: ui/gtk/gui_cardview.c:585
+msgid "Save current card view content into a file (XML format)."
+msgstr ""
+"Aktuellen Inhalt der Kartenansicht in eine Datei speichern (XML-Format)."
+
+#: ui/gtk/gui_cardview.c:589
+msgid "About"
+msgstr "Info"
+
+#: ui/gtk/gui_cardview.c:594
+msgid "Quit"
+msgstr "Beenden"
+
+#: ui/gtk/gui_cardview.c:595
+msgid "Quit cardpeek"
+msgstr "cardpeek beenden"
+
+#: ui/gtk/gui_cardview.c:773
+msgid "Items"
+msgstr "Elemente"
+
+#: ui/gtk/gui_cardview.c:788
+msgid "Size"
+msgstr "Größe"
+
+#: ui/gtk/gui_cardview.c:814
+msgid "Raw value"
+msgstr "Rohwert"
+
+#: ui/gtk/gui_cardview.c:820
+msgid "Click to switch to 'interpreted' data."
+msgstr "Klicken, um zu „interpretierten“ Daten zu wechseln."
+
+#: ui/gtk/gui_cardview.c:841
+msgid "Interpreted value"
+msgstr "Interpretierter Wert"
+
+#: ui/gtk/gui_cardview.c:847
+msgid "Click to switch to 'raw' data."
+msgstr "Klicken, um zu Rohdaten zu wechseln."
+
+#: ui/gtk/gui_core.c:59 ui/gtk/gui_core.c:116
+msgid "Question"
+msgstr "Frage"
+
+#: ui/gtk/gui_core.c:119 ui/gtk/gui_core.c:260
+msgid "_OK"
+msgstr "_OK"
+
+#: ui/gtk/gui_core.c:121 ui/gtk/gui_core.c:184 ui/gtk/gui_core.c:193
+#: ui/gtk/gui_inprogress.c:61
+msgid "_Cancel"
+msgstr "_Abbrechen"
+
+#: ui/gtk/gui_core.c:185
+msgid "_Open"
+msgstr "_Öffnen"
+
+#: ui/gtk/gui_core.c:194
+msgid "_Save"
+msgstr "_Speichern"
+
+#: ui/gtk/gui_core.c:257
+msgid "Select card reader"
+msgstr "Kartenleser auswählen"
+
+#: ui/gtk/gui_core.c:269
+msgid "Select a card reader to use"
+msgstr "Wählen Sie den zu verwendenden Kartenleser aus"
+
+#: ui/gtk/gui_core.c:607
+msgid ""
+"<b>It seems that the default GTK+ 3 icons are not correctly installed on "
+"your system.</b>\n"
+"\n"
+"This will cause problems in the Cardpeek user interface.\n"
+"\n"
+"Suggestion: Check that the <tt>gnome-icon-theme</tt> is installed on your "
+"system and that the icon cache is up-to-date."
+msgstr ""
+"<b>Die Standardsymbole von GTK+ 3 scheinen auf Ihrem System nicht korrekt installiert zu sein.</b>\n"
+"\n"
+"Dies führt zu Problemen in der Benutzeroberfläche von Cardpeek.\n"
+"\n"
+"Vorschlag: Prüfen Sie, ob das Paket <tt>gnome-icon-theme</tt> auf Ihrem System installiert ist und der Symbol-Cache aktuell ist."
+
+#: ui/gtk/gui_core.c:659
+msgid "Card view"
+msgstr "Kartenansicht"
+
+#. gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (tabs), cardview, TRUE);
+#: ui/gtk/gui_core.c:663
+msgid "Reader"
+msgstr "Kartenleser"
+
+#: ui/gtk/gui_core.c:668
+msgid "Logs"
+msgstr "Protokoll"
+
+#: ui/gtk/gui_readerview.c:55
+msgid "Save recorded data"
+msgstr "Aufgezeichnete Daten speichern"
+
+#: ui/gtk/gui_readerview.c:74
+msgid "Connect"
+msgstr "Verbinden"
+
+#: ui/gtk/gui_readerview.c:75
+msgid "Connect a card to the reader."
+msgstr "Eine Karte mit dem Kartenleser verbinden."
+
+#: ui/gtk/gui_readerview.c:76
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: ui/gtk/gui_readerview.c:77
+msgid "Reset the card in the reader."
+msgstr "Die Karte im Kartenleser zurücksetzen."
+
+#: ui/gtk/gui_readerview.c:78
+msgid "Disconnect"
+msgstr "Trennen"
+
+#: ui/gtk/gui_readerview.c:79
+msgid "Disconnect the card in the reader."
+msgstr "Die Karte vom Kartenleser trennen."
+
+#: ui/gtk/gui_readerview.c:82
+msgid "Clear the reader view."
+msgstr "Ansicht des Kartenlesers leeren."
+
+#: ui/gtk/gui_readerview.c:83
+msgid "Save replay"
+msgstr "Wiedergabe speichern"
+
+#: ui/gtk/gui_readerview.c:84
+msgid ""
+"Save card/reader data exchange for later replay\n"
+"You can then select a replay during application startup."
+msgstr ""
+"Datenaustausch zwischen Karte und Kartenleser zur späteren Wiedergabe speichern.\n"
+"Beim Programmstart kann dann eine Wiedergabe ausgewählt werden."
+
+#: ui/gtk/gui_scratchpad.c:67
+msgid "Command:"
+msgstr "Befehl:"

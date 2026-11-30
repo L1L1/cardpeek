@@ -168,6 +168,7 @@ static char *tokenizer_get_field(const char *field, char **ptr, unsigned *ptr_le
 
 #include <openssl/ssl.h>
 #include <openssl/err.h>
+#include "i18n.h"
 
 static int verify_signature(const bytestring_t *source, const bytestring_t *signature)
 {
@@ -539,9 +540,9 @@ int cardpeek_update_check(void)
         return 0;
     }
 
-    switch (ui_question("Cardpeek is configured to check for script updates periodically.\n"
-                        "Do you wish to perform this check now?",
-                        "Yes","No, ask me again later","No, always use the local copy",NULL))
+    switch (ui_question(_("Cardpeek is configured to check for script updates periodically.\n"
+                        "Do you wish to perform this check now?"),
+                        _("Yes"),_("No, ask me again later"),_("No, always use the local copy"),NULL))
     {
         case 0:
             retval = 1;

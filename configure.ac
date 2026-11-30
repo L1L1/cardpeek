@@ -233,7 +233,24 @@ AC_FUNC_STAT
 AC_FUNC_VPRINTF
 AC_CHECK_FUNCS([bzero getcwd memmove memset select strcasecmp strdup strerror strncasecmp strrchr strtol])
 
-AC_CONFIG_FILES([Makefile])
+#
+# Check for gettext (message catalogs / translations)
+#
+# Note: bindtextdomain() & co are in libc on glibc systems, but in a separate
+# libintl on others (FreeBSD, MacOS, mingw).
+#
+AC_SEARCH_LIBS([bindtextdomain],[intl],[],[
+    AC_MSG_ERROR([Could not find gettext functions (libintl).])
+])
+AC_PATH_PROG([MSGFMT],[msgfmt],[no])
+AC_PATH_PROG([XGETTEXT],[xgettext],[no])
+AC_PATH_PROG([MSGMERGE],[msgmerge],[no])
+AM_CONDITIONAL([HAVE_MSGFMT],[test "x$MSGFMT" != "xno"])
+if test "x$MSGFMT" = "xno"; then
+    AC_MSG_WARN([msgfmt not found: translations (po/*.po) will not be compiled or installed.])
+fi
+
+AC_CONFIG_FILES([Makefile po/Makefile])
 
 if test "$HOST_TYPE" = "freebsd" -a ! "$ICONV_LIBS"; then
     AC_MSG_WARN([

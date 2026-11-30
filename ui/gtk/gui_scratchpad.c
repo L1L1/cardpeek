@@ -20,6 +20,7 @@
 */
 
 #include "ui.h"
+#include "i18n.h"
 #include "lua_ext.h"
 #include "gui_scratchpad.h"
 #include "misc.h"
@@ -63,7 +64,7 @@ GtkWidget *gui_scratchpad_create_window(void)
   gtk_entry_completion_set_text_column(compl, 0);
   gtk_entry_set_completion(GTK_ENTRY(entry), compl);
 
-  label = gtk_label_new("Command:");
+  label = gtk_label_new(_("Command:"));
   hbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
   
   if ((icon = gtk_image_new_from_icon_name("system-run",GTK_ICON_SIZE_MENU)))

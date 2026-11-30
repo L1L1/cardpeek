@@ -20,6 +20,7 @@
 */
 
 #include "ui.h"
+#include "i18n.h"
 #include "gui_core.h"
 #include "gui_about.h"
 
@@ -61,7 +62,7 @@ void gui_about(void)
 			      "license", LICENSE,
 			      "wrap-license", TRUE,
 			      "authors", authors,
-			      "comments", "Cardpeek is a tool to read the contents of smart cards.",
+			      "comments", _("Cardpeek is a tool to read the contents of smart cards."),
 			      "copyright", "Copyright Alain Pannetrat <L1L1@gmx.com>",
 			      "website", "http://pannetrat.com/Cardpeek/",
                   "website-label", "http://pannetrat.com/Cardpeek/",  

@@ -1,5 +1,9 @@
 AUTOMAKE_OPTIONS = gnu subdir-objects
 
+SUBDIRS = po
+
+AM_CPPFLAGS=-DLOCALEDIR=\"$(localedir)\" -DGETTEXT_PACKAGE=\"cardpeek\"
+
 AM_CFLAGS=-Wall -pedantic -Wno-overlength-strings @LUA_CFLAGS@ @PCSC_CFLAGS@ @GLIB_CFLAGS@ @GTK_CFLAGS@ @CURL_CFLAGS@ @OPENSSL_INCLUDES@ 
 
 bin_PROGRAMS= cardpeek
@@ -22,6 +26,7 @@ cardpeek_SOURCES = asn1.c asn1.h \
 				   lua_ext.c lua_ext.h \
 				   lua_log.c lua_log.h \
 				   lua_ui.c lua_ui.h \
+				   i18n.h \
 				   main.c main.h \
 				   misc.c misc.h \
 				   pathconfig.c pathconfig.h \

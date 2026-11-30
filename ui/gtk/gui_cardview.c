@@ -20,6 +20,7 @@
 */
 
 #include "ui.h"
+#include "i18n.h"
 #include "gui_cardview.h"
 #include "gui_toolbar.h"
 #include "gui_about.h"
@@ -99,7 +100,7 @@ static void menu_cardview_open_cb(GtkWidget *w, gpointer user_data)
     UNUSED(w);
     UNUSED(user_data);
 
-    select_info = ui_select_file("Load xml card description",path_config_get_string(PATH_CONFIG_FOLDER_WORKING),NULL);
+    select_info = ui_select_file(_("Load xml card description"),path_config_get_string(PATH_CONFIG_FOLDER_WORKING),NULL);
 
     if (select_info[1])
     {
@@ -123,7 +124,7 @@ static void menu_cardview_save_as_cb(GtkWidget *w, gpointer user_data)
     UNUSED(w);
     UNUSED(user_data);
 
-    select_info = ui_select_file("Save xml card description",path_config_get_string(PATH_CONFIG_FOLDER_WORKING),"card.xml");
+    select_info = ui_select_file(_("Save xml card description"),path_config_get_string(PATH_CONFIG_FOLDER_WORKING),"card.xml");
     if (select_info[1])
     {
         path_config_set_string(PATH_CONFIG_FOLDER_WORKING,select_info[0]);
@@ -230,7 +231,7 @@ static void menu_cardview_context_menu(GtkWidget *treeview, GdkEventButton *even
     menu = gtk_menu_new();
 
     /* Menu Item */
-    menuitem = gtk_menu_item_new_with_label("Copy");
+    menuitem = gtk_menu_item_new_with_label(_("Copy"));
     g_signal_connect(menuitem, "activate",
                      (GCallback) menu_cardview_copy, treeview);
 #if GTK_CHECK_VERSION(3,6,0)
@@ -240,7 +241,7 @@ static void menu_cardview_context_menu(GtkWidget *treeview, GdkEventButton *even
     gtk_menu_shell_append(GTK_MENU_SHELL(menu), menuitem);
 
     /* Menu Item */
-    menuitem = gtk_menu_item_new_with_label("Expand all");
+    menuitem = gtk_menu_item_new_with_label(_("Expand all"));
     g_signal_connect(menuitem, "activate",
                      (GCallback) menu_cardview_context_menu_expand_all, treeview);
     gtk_menu_shell_append(GTK_MENU_SHELL(menu), menuitem);
@@ -248,13 +249,13 @@ static void menu_cardview_context_menu(GtkWidget *treeview, GdkEventButton *even
     /* Menu Item */
     if (gtk_tree_view_column_get_visible(column2))
     {
-        menuitem = gtk_menu_item_new_with_label("Show interpreted value");
+        menuitem = gtk_menu_item_new_with_label(_("Show interpreted value"));
         g_signal_connect(menuitem, "activate",
                          (GCallback) menu_cardview_context_menu_change_value_type, treeview);
     }
     else
     {
-        menuitem = gtk_menu_item_new_with_label("Show raw value");
+        menuitem = gtk_menu_item_new_with_label(_("Show raw value"));
         g_signal_connect(menuitem, "activate",
                          (GCallback) menu_cardview_context_menu_change_value_type, treeview);
     }
@@ -367,7 +368,7 @@ static void menu_cardview_analyzer_load_cb(GtkWidget *w, gpointer user_data)
     UNUSED(w);
     UNUSED(user_data);
 
-    select_info = ui_select_file("Load card script",path_config_get_string(PATH_CONFIG_FOLDER_SCRIPTS),NULL);
+    select_info = ui_select_file(_("Load card script"),path_config_get_string(PATH_CONFIG_FOLDER_SCRIPTS),NULL);
 
     if (select_info[1])
     {
@@ -408,6 +409,41 @@ static const char *locate_after_prefix(const char *prefix, const char *line)
         return pos;
     }
     return NULL;
+}
+
+/*
+ * Script names and descriptions come from the "@name" and "@description"
+ * header lines of the Lua scripts. They are translated when the analyzer
+ * menu is built, so the strings below only exist to have them extracted into
+ * the translation template (po/cardpeek.pot). They must match the script
+ * headers exactly; a string without translation is simply shown as is.
+ */
+static const char * const script_strings_for_translation[] G_GNUC_UNUSED = {
+    /* @name */
+    N_("Belgian eID"),
+    N_("OpenPGP (work)"),
+    N_("Tachograph"),
+    N_("Thai eID"),
+    N_("mifare reader"),
+    /* @description */
+    N_("Get card ATR (Answer To Reset)"),
+    N_("Belgian electronic ID card."),
+    N_("Calypso tranport cards: Navigo, MOBIB, Korrigo, RavKav, ..."),
+    N_("Bank cards 'PIN and chip'"),
+    N_("Analyzes GSM SIM cards only (not 3G/USIM data)"),
+    N_("Basic Mifare reader"),
+    N_("French stored value card"),
+    N_("OpenPGP cryptographic card"),
+    N_("Driver tachograph cards"),
+    N_("Thai national ID card."),
+    N_("The French health card (Version 2)"),
+    NULL
+};
+
+/* gettext("") would return the catalog header, so empty strings are kept as is */
+static const char *translate_script_string(const char *str)
+{
+    return (str && str[0]) ? _(str) : str;
 }
 
 static GtkWidget *script_info_add(const char *path, const char *fname)
@@ -471,8 +507,8 @@ static GtkWidget *script_info_add(const char *path, const char *fname)
         si->prev = SCRIPTS;
         SCRIPTS = si;
 
-        menuitem = gtk_menu_item_new_with_label(si->script_name);
-        if (si->script_description) gtk_widget_set_tooltip_text(menuitem,si->script_description);
+        menuitem = gtk_menu_item_new_with_label(translate_script_string(si->script_name));
+        if (si->script_description) gtk_widget_set_tooltip_text(menuitem,translate_script_string(si->script_description));
         g_signal_connect(GTK_WIDGET(menuitem),"activate",G_CALLBACK(menu_run_script_cb),si);
         gtk_widget_show(menuitem);
     }
@@ -516,7 +552,7 @@ static GtkWidget *create_analyzer_menu(GtkAccelGroup *accel_group)
     gtk_widget_show(menuitem);
     gtk_menu_shell_append(GTK_MENU_SHELL(menu),menuitem);
 
-    menuitem = gtk_menu_item_new_with_label("Load a script");
+    menuitem = gtk_menu_item_new_with_label(_("Load a script"));
     /* FIXME:
         gtk_image_menu_item_set_image(GTK_IMAGE_MENU_ITEM(menuitem),gtk_image_new_from_icon_name("document-open",GTK_ICON_SIZE_MENU));
     */
@@ -532,31 +568,31 @@ static GtkWidget *create_analyzer_menu(GtkAccelGroup *accel_group)
 toolbar_item_t TB_CARD_VIEW[] =
 {
     {
-        "card-view-analyzer", "cardpeek-analyzer", "Analyzer", G_CALLBACK(menu_cardview_analyzer_cb), NULL,
-        "Analyze card contents."
+        "card-view-analyzer", "cardpeek-analyzer", N_("Analyzer"), G_CALLBACK(menu_cardview_analyzer_cb), NULL,
+        N_("Analyze card contents.")
     },
     { NULL, 		TOOLBAR_ITEM_SEPARATOR, NULL, NULL, NULL, NULL },
     {
-        "card-view-clear", 	"edit-clear", "Clear", G_CALLBACK(menu_cardview_clear_cb), NULL,
-        "Clear the card view content."
+        "card-view-clear", 	"edit-clear", N_("Clear"), G_CALLBACK(menu_cardview_clear_cb), NULL,
+        N_("Clear the card view content.")
     },
     {
-        "card-view-open", 	"document-open", "Open", G_CALLBACK(menu_cardview_open_cb), NULL,
-        "Load previously saved card view content (XML fomat)."
+        "card-view-open", 	"document-open", N_("Open"), G_CALLBACK(menu_cardview_open_cb), NULL,
+        N_("Load previously saved card view content (XML format).")
     },
     {
-        "card-view-save-as",	"document-save-as", "Save", G_CALLBACK(menu_cardview_save_as_cb), NULL,
-        "Save current card view content into a file (XML fomat)."
+        "card-view-save-as",	"document-save-as", N_("Save"), G_CALLBACK(menu_cardview_save_as_cb), NULL,
+        N_("Save current card view content into a file (XML format).")
     },
     { NULL, 		TOOLBAR_ITEM_EXPANDER, NULL, NULL, NULL, NULL },
     {
-        "card-view-about",	"help-about", "About", G_CALLBACK(gui_toolbar_run_command_cb), "ui.about()",
+        "card-view-about",	"help-about", N_("About"), G_CALLBACK(gui_toolbar_run_command_cb), "ui.about()",
         "About cardpeek " VERSION
     },
     { NULL, 		TOOLBAR_ITEM_SEPARATOR, NULL, NULL, NULL, NULL },
     {
-        "card-view-quit",	"application-exit", "Quit", G_CALLBACK(gtk_main_quit), NULL,
-        "Quit cardpeek"
+        "card-view-quit",	"application-exit", N_("Quit"), G_CALLBACK(gtk_main_quit), NULL,
+        N_("Quit cardpeek")
     },
     /* END MARKER : */
     { NULL, 		NULL, NULL, NULL, NULL, NULL }
@@ -734,7 +770,7 @@ GtkWidget *gui_cardview_create_window(GtkAccelGroup *accel_group)
     /* --- Column #0 --- */
 
     column = gtk_tree_view_column_new();
-    gtk_tree_view_column_set_title(column,"Items");
+    gtk_tree_view_column_set_title(column,_("Items"));
     gtk_tree_view_column_set_resizable(column,TRUE);
 
     renderer = gtk_cell_renderer_pixbuf_new();
@@ -749,7 +785,7 @@ GtkWidget *gui_cardview_create_window(GtkAccelGroup *accel_group)
     /* --- Column #1 --- */
 
     column = gtk_tree_view_column_new();
-    gtk_tree_view_column_set_title(column,"Size");
+    gtk_tree_view_column_set_title(column,_("Size"));
 
     renderer = gtk_cell_renderer_text_new ();
     gtk_tree_view_column_pack_start(column, renderer, FALSE);
@@ -775,13 +811,13 @@ GtkWidget *gui_cardview_create_window(GtkAccelGroup *accel_group)
     g_signal_connect(column,"clicked",(GCallback)menu_cardview_column_activated,NULL);
 
     colheader = gtk_box_new(GTK_ORIENTATION_HORIZONTAL,10);
-    gtk_box_pack_start (GTK_BOX (colheader), gtk_label_new("Raw value"), FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (colheader), gtk_label_new(_("Raw value")), FALSE, FALSE, 0);
     if ((colitem = gtk_image_new_from_icon_name("gtk-convert",GTK_ICON_SIZE_MENU)))
     {
         gtk_box_pack_start (GTK_BOX (colheader), colitem, FALSE, FALSE, 0);
     }
     gtk_widget_show_all(colheader);
-    gtk_widget_set_tooltip_text(colheader,"Click to switch to 'interpreted' data.");
+    gtk_widget_set_tooltip_text(colheader,_("Click to switch to 'interpreted' data."));
     gtk_tree_view_column_set_widget(column,colheader);
 
     /* --- Column #3 --- */
@@ -802,13 +838,13 @@ GtkWidget *gui_cardview_create_window(GtkAccelGroup *accel_group)
     g_signal_connect(column,"clicked",(GCallback)menu_cardview_column_activated,NULL);
 
     colheader = gtk_box_new(GTK_ORIENTATION_HORIZONTAL,10);
-    gtk_box_pack_start (GTK_BOX (colheader), gtk_label_new("Interpreted value"), FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (colheader), gtk_label_new(_("Interpreted value")), FALSE, FALSE, 0);
     if ((colitem = gtk_image_new_from_icon_name("gtk-convert",GTK_ICON_SIZE_MENU)))
     {
         gtk_box_pack_start (GTK_BOX (colheader), colitem, FALSE, FALSE, 0);
     }
     gtk_widget_show_all(colheader);
-    gtk_widget_set_tooltip_text(colheader,"Click to switch to 'raw' data.");
+    gtk_widget_set_tooltip_text(colheader,_("Click to switch to 'raw' data."));
     gtk_tree_view_column_set_widget(column,colheader);
 
     /* add the dat model */

@@ -1,0 +1,10 @@
+# List of source files containing translatable strings.
+cardpeek_update.c
+main.c
+ui/gtk/gui_about.c
+ui/gtk/gui_cardview.c
+ui/gtk/gui_core.c
+ui/gtk/gui_inprogress.c
+ui/gtk/gui_readerview.c
+ui/gtk/gui_scratchpad.c
+ui/gtk/gui_toolbar.c
